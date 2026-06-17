@@ -7,36 +7,42 @@
   const isApple = window.location.hostname.includes('apple.com');
 
   // --- Inject Constructor Hooks inline at document_start ---
+  // --- Inject Constructor Hooks inline at document_start ---
   const hookCode = `
     (function() {
       // Hook MapKit JS (Apple Maps)
       function hookMapKit() {
-        if (window.mapkit && window.mapkit.Map && !window.mapkit.Map.__isHooked) {
+        if (window.mapkit && typeof window.mapkit.Map === 'function' && !window.mapkit.Map.__isHooked) {
           const OriginalMap = window.mapkit.Map;
-          window.mapkit.Map = function(...args) {
-            const instance = new OriginalMap(...args);
+          
+          // Wir überschreiben nicht die Eigenschaft von 'mapkit' selbst, 
+          // sondern nutzen die Factory-Funktion, um die Instanz abzugreifen.
+          window.mapkit.Map = function(container, options) {
+            const instance = new OriginalMap(container, options);
             window.__apple_map_instance = instance;
             return instance;
           };
+          
           window.mapkit.Map.prototype = OriginalMap.prototype;
           Object.assign(window.mapkit.Map, OriginalMap);
           window.mapkit.Map.__isHooked = true;
           console.log("MapJump: Hooked MapKit Map constructor successfully");
         }
       }
-      if (window.mapkit) {
-        hookMapKit();
-      } else {
-        let mapkitVal;
-        Object.defineProperty(window, 'mapkit', {
-          configurable: true,
-          enumerable: true,
-          get() { return mapkitVal; },
-          set(val) { mapkitVal = val; hookMapKit(); }
-        });
-      }
 
-      // Hook OpenLayers Map (TIM-online)
+      // Statt defineProperty, nutzen wir einen Intervall-Check, 
+      // der sich selbst beendet, sobald der Hook sitzt.
+      const interval = setInterval(() => {
+        if (window.mapkit && window.mapkit.Map) {
+          hookMapKit();
+          clearInterval(interval);
+        }
+      }, 500);
+      
+      // Sicherheits-Timeout
+      setTimeout(() => clearInterval(interval), 10000);
+
+      // Hook OpenLayers Map (TIM-online) - Das war in deinem Code bereits stabiler
       function hookOl() {
         if (window.ol && window.ol.Map && !window.ol.Map.__isHooked) {
           const OriginalMap = window.ol.Map;
@@ -48,20 +54,10 @@
           window.ol.Map.prototype = OriginalMap.prototype;
           Object.assign(window.ol.Map, OriginalMap);
           window.ol.Map.__isHooked = true;
-          console.log("MapJump: Hooked OpenLayers Map constructor successfully");
         }
       }
-      if (window.ol) {
-        hookOl();
-      } else {
-        let olVal;
-        Object.defineProperty(window, 'ol', {
-          configurable: true,
-          enumerable: true,
-          get() { return olVal; },
-          set(val) { olVal = val; hookOl(); }
-        });
-      }
+      
+      if (window.ol) hookOl();
     })();
   `;
 
@@ -629,6 +625,10 @@
 
   // --- UI Creation ---
   function initWidget() {
+    if (window.location.hostname.includes('tim-online.nrw.de')) {
+      return; 
+    }
+    
     if (document.getElementById('mapjump-widget')) return;
 
     const widget = document.createElement('div');
