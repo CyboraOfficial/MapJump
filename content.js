@@ -628,7 +628,7 @@
     if (window.location.hostname.includes('tim-online.nrw.de')) {
       return; 
     }
-    
+
     if (document.getElementById('mapjump-widget')) return;
 
     const widget = document.createElement('div');
@@ -637,21 +637,34 @@
     
     const handle = document.createElement('div');
     handle.className = 'mapjump-handle';
-    handle.innerHTML = `<svg viewBox="0 0 24 24" width="12" height="12"><path fill="currentColor" d="M9 3H11V5H9V3M13 3H15V5H13V3M9 7H11V9H9V7M13 7H15V9H13V7M9 11H11V13H9V11M13 11H15V13H13V11M9 15H11V17H9V15M13 15H15V17H13V15M9 19H11V21H9V19M13 19H15V21H13V19Z"/></svg>`;
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", "12");
+    svg.setAttribute("height", "12");
+    const path = document.createElementNS(svgNS, "path");
+    path.setAttribute("fill", "currentColor");
+    path.setAttribute("d", "M9 3H11V5H9V3M13 3H15V5H13V3M9 7H11V9H9V7M13 7H15V9H13V7M9 11H11V13H9V11M13 11H15V13H13V11M9 15H11V17H9V15M13 15H15V17H13V15M9 19H11V21H9V19M13 19H15V21H13V19Z");
+    svg.appendChild(path);
+    handle.appendChild(svg);
     widget.appendChild(handle);
 
     const btnContainer = document.createElement('div');
     btnContainer.className = 'mapjump-buttons';
 
-    function addButton(target, icon, label) {
-      const btn = document.createElement('button');
-      btn.className = 'mapjump-btn';
-      btn.innerHTML = icon;
-      
-      const tooltip = document.createElement('span');
-      tooltip.className = 'mapjump-tooltip';
-      tooltip.textContent = label;
-      btn.appendChild(tooltip);
+    function addButton(target, iconHtml, label) {
+    const btn = document.createElement('button');
+    btn.className = 'mapjump-btn';
+    
+    // Sicherere Alternative zu innerHTML für SVG-Strings:
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(iconHtml, "image/svg+xml");
+    btn.appendChild(doc.documentElement);
+
+    const tooltip = document.createElement('span');
+    tooltip.className = 'mapjump-tooltip';
+    tooltip.textContent = label;
+    btn.appendChild(tooltip);
 
       btn.addEventListener('click', () => {
         btn.classList.add('mapjump-loading');

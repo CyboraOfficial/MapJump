@@ -3,9 +3,6 @@
   "name": "MapJump: Maps Redirect",
   "version": "1.0.1",
   "description": "Seamlessly switch between Google Maps, TIM-online NRW, and Apple Maps Web with automatic coordinate and zoom transfer.",
-  "permissions": [
-    "storage"
-  ],
   "host_permissions": [
     "*://*.google.com/maps/*",
     "*://*.google.de/maps/*",
@@ -40,8 +37,14 @@
     "open_in_tab": true
   },
   "browser_specific_settings": {
-    "gecko": {
-      "id": "mapjump@fweber.documents"
+  "gecko": {
+    "id": "mapjump@deinname.de",
+    "strict_min_version": "142.0",
+    "data_collection_permissions": {
+      "required": [
+        "none"
+      ]
     }
   }
+}
 }
