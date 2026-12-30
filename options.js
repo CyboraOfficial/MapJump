@@ -1,7 +1,6 @@
 // MapJump Options Logic
 
 const timLabelToggle = document.getElementById('tim-label-toggle');
-const resetPosBtn = document.getElementById('reset-pos-btn');
 const saveToast = document.getElementById('save-toast');
 
 function showToast() {
@@ -13,7 +12,7 @@ function showToast() {
 
 // Load current settings
 chrome.storage.sync.get({
-  timLabel: true
+  timLabel: false
 }, (items) => {
   timLabelToggle.checked = items.timLabel;
 });
@@ -23,17 +22,6 @@ timLabelToggle.addEventListener('change', () => {
   chrome.storage.sync.set({
     timLabel: timLabelToggle.checked
   }, () => {
-    showToast();
-  });
-});
-
-// Reset floating widget coordinates
-resetPosBtn.addEventListener('click', () => {
-  chrome.storage.local.remove([
-    'mapjump_pos_google',
-    'mapjump_pos_tim',
-    'mapjump_pos_apple'
-  ], () => {
     showToast();
   });
 });

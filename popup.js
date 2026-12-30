@@ -17,19 +17,19 @@ chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
   if (url.includes('google.com/maps') || url.includes('google.de/maps')) {
     statusPulse.classList.add('active');
     statusTitle.textContent = 'Aktiv auf Google Maps';
-    statusDesc.textContent = 'Das Switcher-Widget steht bereit, um dich weiterzuleiten.';
+    statusDesc.textContent = 'Die Buttons sind in die Karte eingebaut.';
     document.getElementById('link-google').classList.add('disabled');
     document.getElementById('link-google').addEventListener('click', (e) => e.preventDefault());
   } else if (url.includes('tim-online.nrw.de')) {
     statusPulse.classList.add('active');
     statusTitle.textContent = 'Aktiv auf TIM-online';
-    statusDesc.textContent = 'Das Switcher-Widget steht bereit, um dich weiterzuleiten.';
+    statusDesc.textContent = 'Die Buttons sind in die Karte eingebaut.';
     document.getElementById('link-tim').classList.add('disabled');
     document.getElementById('link-tim').addEventListener('click', (e) => e.preventDefault());
-  } else if (url.includes('apple.com/maps') || url.includes('beta.maps.apple.com')) {
+  } else if (url.includes('maps.apple.com')) {
     statusPulse.classList.add('active');
     statusTitle.textContent = 'Aktiv auf Apple Maps';
-    statusDesc.textContent = 'Das Switcher-Widget steht bereit, um dich weiterzuleiten.';
+    statusDesc.textContent = 'Die Buttons sind in die Karte eingebaut.';
     document.getElementById('link-apple').classList.add('disabled');
     document.getElementById('link-apple').addEventListener('click', (e) => e.preventDefault());
   }

@@ -1,35 +1,61 @@
 {
   "manifest_version": 3,
-  "name": "MapJump: Maps Redirect",
-  "version": "1.0.1",
-  "description": "Seamlessly switch between Google Maps, TIM-online NRW, and Apple Maps Web with automatic coordinate and zoom transfer.",
+  "name": "MapJump: Kartenwechsler",
+  "version": "1.2.0",
+  "description": "Wechselt per Klick zwischen Google Maps, TIM-online NRW und Apple Maps und nimmt Kartenposition und Zoom mit.",
+  "homepage_url": "https://github.com/CyboraOfficial/MapJump",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
   "host_permissions": [
-    "*://*.google.com/maps/*",
-    "*://*.google.de/maps/*",
+    "*://*.google.com/maps*",
+    "*://*.google.de/maps*",
     "*://*.tim-online.nrw.de/*",
-    "*://*.apple.com/*",
-    "*://beta.maps.apple.com/*",
-    "*://maps.apple.com/*"
+    "*://maps.apple.com/*",
+    "*://beta.maps.apple.com/*"
   ],
   "content_scripts": [
     {
       "matches": [
-        "*://*.google.com/maps/*",
-        "*://*.google.de/maps/*",
         "*://*.tim-online.nrw.de/*",
-        "*://*.apple.com/*",
-        "*://beta.maps.apple.com/*",
-        "*://maps.apple.com/*"
+        "*://maps.apple.com/*",
+        "*://beta.maps.apple.com/*"
       ],
-      "js": ["content.js"],
-      "css": ["content.css"],
-      "run_at": "document_start"
+      "js": [
+        "inject.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "*://*.google.com/maps*",
+        "*://*.google.de/maps*",
+        "*://*.tim-online.nrw.de/*",
+        "*://maps.apple.com/*",
+        "*://beta.maps.apple.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
     }
   ],
   "action": {
     "default_popup": "popup.html",
+    "default_title": "MapJump",
     "default_icon": {
-      "32": "icon.svg"
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
     }
   },
   "options_ui": {
@@ -37,14 +63,14 @@
     "open_in_tab": true
   },
   "browser_specific_settings": {
-  "gecko": {
-    "id": "mapjump@deinname.de",
-    "strict_min_version": "142.0",
-    "data_collection_permissions": {
-      "required": [
-        "none"
-      ]
+    "gecko": {
+      "id": "mapjump@cyboraofficial.github.io",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
     }
   }
-}
 }
